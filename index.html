@@ -1,0 +1,279 @@
+variant="document" id="82641" title="A Little Secret – Complete HTML Website"}
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Secret ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: #f9e9e5;
+    color: #713f42;
+    text-align: center;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 20px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.page.active {
+    display: flex;
+}
+
+.card {
+    background: #fffaf7;
+    padding: 35px;
+    border-radius: 20px;
+    max-width: 650px;
+    width: 100%;
+    box-shadow: 0 8px 30px #b9858540;
+}
+
+h1 {
+    font-size: 35px;
+}
+
+p {
+    line-height: 1.8;
+}
+
+button {
+    background: #a85d65;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin: 10px 5px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #80434a;
+}
+
+input {
+    padding: 13px;
+    border: 1px solid #d6a5a5;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 18px;
+    width: 180px;
+    letter-spacing: 5px;
+}
+
+img, video {
+    max-width: 100%;
+    border-radius: 15px;
+    margin: 12px 0;
+}
+
+.scrapbook {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.scrapbook img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #f2dcd8;
+    padding: 6px;
+}
+
+.letter {
+    text-align: left;
+    font-size: 17px;
+    white-space: pre-line;
+}
+
+.caption {
+    font-style: italic;
+    margin-top: 15px;
+}
+
+#message {
+    color: #a34450;
+    font-size: 14px;
+}
+
+@media(max-width: 500px) {
+    .scrapbook {
+        grid-template-columns: 1fr;
+    }
+    .scrapbook img {
+        height: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: COVER -->
+<section class="page active" id="page1">
+    <div class="card">
+        <h1>For My Brown Eyes ♡</h1>
+        <p>A little something made with love, just for you.</p>
+
+        <img src="assets/cover.jpg" alt="Our cover photo">
+
+        <p>Ready to open your little surprise?</p>
+        <button onclick="showPage(2)">Open Your Gift ♡</button>
+    </div>
+</section>
+
+<!-- PAGE 2: PASSWORD -->
+<section class="page" id="page2">
+    <div class="card">
+        <h1>A Little Secret ♡</h1>
+        <p>Before you continue, answer this little question.</p>
+        <p><b>Hint:</b> The first four numbers of our anniversary.</p>
+
+        <input type="password" id="password" maxlength="4"
+        placeholder="••••" inputmode="numeric">
+
+        <br>
+        <button onclick="checkPassword()">Unlock ♡</button>
+        <p id="message"></p>
+
+        <button onclick="showPage(1)">← Back</button>
+    </div>
+</section>
+
+<!-- PAGE 3: SCRAPBOOK -->
+<section class="page" id="page3">
+    <div class="card">
+        <h1>My Favorite Memories ♡</h1>
+
+        <div class="scrapbook">
+            <img src="assets/photo1.jpg" alt="Memory 1">
+            <img src="assets/photo2.jpg" alt="Memory 2">
+            <img src="assets/photo3.jpg" alt="Memory 3">
+        </div>
+
+        <p class="caption">
+            "amongst every shades i've seen, your brown eyes are my favorite."
+        </p>
+
+        <p>♫ Brown Eyes – Destiny's Child</p>
+        <audio id="music" controls loop>
+            <source src="assets/browneyes.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+        <br>
+        <button onclick="showPage(2)">← Back</button>
+        <button onclick="showPage(4)">Next ♡</button>
+    </div>
+</section>
+
+<!-- PAGE 4: VIDEO -->
+<section class="page" id="page4">
+    <div class="card">
+        <h1>A Moment With You ♡</h1>
+
+        <video controls playsinline>
+            <source src="assets/ourvideo.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
+
+        <p class="caption">
+            a moment with you i treasure the most.
+        </p>
+
+        <button onclick="showPage(3)">← Back</button>
+        <button onclick="showPage(5)">One Last Thing ♡</button>
+    </div>
+</section>
+
+<!-- PAGE 5: LETTER -->
+<section class="page" id="page5">
+    <div class="card">
+        <h1>To My Love ♡</h1>
+
+        <div class="letter">
+Hello My Love,
+
+HAPPY NEW YEAR.
+
+Congratulations for surviving another year of your wife's complicated mood swings. I am so proud of you 🤣 and I appreciate your patience.
+
+Sorry for making things hard for you these past few months. Know that no matter how maldita your wife is, I still love you so much.
+
+Please have it as your New Year's resolution to eat first before working and change some of your unhealthy habits like spacing out kasi baka tusukin ko talaga mata mo.
+
+I'll try na maging mabait sa'yo, lesser tampo hehehe sana.
+
+Anyways, I love you so much, my brown eyes.
+
+With all my love,
+Your wife ♡
+        </div>
+
+        <br>
+        <button onclick="showPage(4)">← Back</button>
+        <button onclick="showPage(1)">Start Again ♡</button>
+    </div>
+</section>
+
+<script>
+// CHANGE THIS TO THE FIRST FOUR DIGITS OF YOUR ANNIVERSARY
+const SECRET_CODE = "1006";
+
+function showPage(number) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number).classList.add("active");
+
+    if (number === 3) {
+        const music = document.getElementById("music");
+        music.play().catch(() => {
+            // Chrome may require you to press Play manually.
+        });
+    }
+
+    window.scrollTo(0, 0);
+}
+
+function checkPassword() {
+    const entered = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    if (entered === SECRET_CODE) {
+        message.textContent = "You got it, my love! ♡";
+        document.getElementById("password").value = "";
+        setTimeout(() => showPage(3), 700);
+    } else {
+        message.textContent = "Oops! Try again, my love. ♡";
+    }
+}
+
+document.getElementById("password").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        checkPassword();
+    }
+});
+</script>
+
+</body>
+</html>
+```
